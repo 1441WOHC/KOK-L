@@ -12,97 +12,16 @@ require_once '../includes/functions.php';
 $esAdministrador = isset($_SESSION['bibliotecario']['es_administrador']) && $_SESSION['bibliotecario']['es_administrador'];
 
 // 2. Define las variables de tu página (como ya hacías)
-$pageTitle = 'Dashboard';
-$activePage = 'dashboard';
-$pageStyles = '
-<style>
-    /* Estilos para modales */
-    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); animation: fadeIn 0.3s ease; }
-    .modal.show { display: flex; align-items: center; justify-content: center; }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    .modal-content { background-color: var(--bg-primary); border-radius: var(--border-radius-lg); padding: var(--spacing-xl); width: 90%; max-width: 700px; max-height: 90vh; overflow-y: auto; position: relative; animation: slideIn 0.3s ease; box-shadow: var(--shadow-lg); }
-    @keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--border-color); }
-    .modal-header h2 { margin: 0; color: var(--text-primary); font-size: 1.4em; }
-    .close-modal { background: none; border: none; font-size: 1.5em; color: var(--text-secondary); cursor: pointer; padding: 5px; border-radius: var(--border-radius); transition: all var(--transition); }
-    .close-modal:hover { color: #dc3545; background-color: var(--light-gray); }
-    .modal-form { display: flex; flex-direction: column; gap: var(--spacing-lg); }
-    .alert-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; padding: var(--spacing-sm); border-radius: var(--border-radius); margin-bottom: var(--spacing-md); }
-    .alert-danger { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: var(--spacing-sm); border-radius: var(--border-radius); margin-bottom: var(--spacing-md); }
-    .btn-primary { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-    .btn-primary:disabled { background-color: #6c757d; border-color: #6c757d; cursor: not-allowed; opacity: 0.7; }
-    .spinner { width: 16px; height: 16px; border: 2px solid transparent; border-top: 2px solid #ffffff; border-radius: 50%; animation: spin 1s linear infinite; }
-    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    .hidden-fields, .step-content { display: none; }
-    .step-content.active { display: block; animation: fadeIn 0.5s; }
-    .step-navigation { display: flex; justify-content: space-between; margin-top: var(--spacing-lg); }
-    .step-indicators { display: flex; justify-content: center; gap: 20px; margin-bottom: var(--spacing-lg); border-bottom: 1px solid var(--border-color); padding-bottom: var(--spacing-md); }
-    .step-indicator { color: var(--text-secondary); padding: 5px 10px; border-bottom: 3px solid transparent; font-weight: 500; }
-    .step-indicator.active { color: var(--primary-color); border-bottom-color: var(--primary-color); font-weight: 700; }
-    .step-indicator.completed { color: #28a745; }
-    .user-found-info { background-color: var(--light-gray); padding: var(--spacing-md); border-radius: var(--border-radius); border-left: 5px solid var(--primary-color); margin-bottom: var(--spacing-md); }
-    .user-found-info p { margin: 0; }
-    @media (max-width: 768px) { .modal-content { width: 95%; padding: var(--spacing-lg); } .step-navigation { flex-direction: column; gap: 10px; } .step-navigation .btn { width: 100%; } }
+$pageTitle = 'Nueva Reserva';
+$activePage = 'nuevareserva';
 
-    /* --- ESTILOS DE NOTIFICACIÓN ADAPTADOS --- */
-    .simple-toast {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        background-color: var(--bg-primary, #ffffff);
-        color: var(--text-primary, #333333);
-        padding: 16px 20px;
-        box-shadow: var(--shadow-lg, 0 5px 15px rgba(0, 0, 0, 0.1));
-        z-index: 99999;
-        min-width: 320px;
-        border-left: 5px solid #4facfe; /* El color se define en las clases específicas */
-        animation: slideInRight 0.4s ease-out;
-    }
-    .simple-toast strong {
-        display: block;
-        font-size: 1em;
-        font-weight: 700;
-        margin-bottom: 5px;
-        color: var(--text-primary, #333333);
-    }
-    .simple-toast small {
-        font-size: 0.9em;
-        opacity: 0.85;
-        color: var(--text-secondary, #6c757d);
-    }
-    @keyframes slideInRight {
-        from {
-            transform: translateX(110%);
-            opacity: 0;
-        }
-        to {
-            transform: translateX(0);
-            opacity: 1;
-        }
-    }
-    .simple-toast.hide {
-        animation: slideOutRight 0.4s ease-in forwards;
-    }
-    @keyframes slideOutRight {
-        to {
-            transform: translateX(110%);
-            opacity: 0;
-        }
-    }
-    /* --- FIN DE ESTILOS DE NOTIFICACIÓN --- */
-</style>
-';
 
 // 3. Ahora ejecuta la lógica de tu página
 $database = new Database(); // <-- ¡Esto ahora SÍ FUNCIONARÁ!
 $conn = $database->getConnection();
 
 
-function validarCedulaPanama($cedula) {
-    $cedula = trim($cedula);
-    $patron = '/^(?:[1-9]|1[0-3]|PE|E|N|[1-9]AV|[1-9]PI)-\d{1,5}-\d{1,6}$/';
-    return preg_match($patron, $cedula);
-}
+
 
 // AGREGAR ESTA FUNCIÓN AQUÍ
 function normalizarNombre($texto) {
@@ -121,145 +40,7 @@ function normalizarNombre($texto) {
     return implode(' ', $palabras);
 }
 
-// 4. Tu manejo de POST (API)
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-     $response = ['success' => false, 'message' => ''];
-    header('Content-Type: application/json');
 
-    // ---- INICIO DE VALIDACIÓN CSRF ----
-    // Validar token para CUALQUIER petición POST que no sea 'verificar_usuario'
-    if (!isset($_POST['accion']) || $_POST['accion'] !== 'verificar_usuario') {
-        if (!isset($_POST['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
-            $response['message'] = 'Error de validación de seguridad (CSRF). Recargue la página e intente de nuevo.';
-            echo json_encode($response);
-            exit;
-        }
-    }
-    // ---- FIN DE VALIDACIÓN CSRF ----
-
-    // Nueva acción para verificar usuario por cédula vía AJAX
-    if (isset($_POST['accion']) && $_POST['accion'] === 'verificar_usuario') {
-        $cedula = trim($_POST['cedula']);
-        if (!validarCedulaPanama($cedula)) {
-            echo json_encode(['encontrado' => false, 'message' => 'Formato de cédula inválido.']);
-            exit;
-        }
-        $usuario = verificarUsuario($conn, $cedula);
-        if ($usuario) {
-            echo json_encode(['encontrado' => true, 'usuario' => $usuario]);
-        } else {
-            echo json_encode(['encontrado' => false, 'message' => 'Usuario no encontrado. Por favor, complete el registro.']);
-        }
-        exit;
-    }
-    
-    // Lógica de reserva existente
-    if (isset($_POST['tipo_reserva'])) {
-        $cedula = trim($_POST['cedula']);
-        
-        if (!validarCedulaPanama($cedula)) {
-            $response['message'] = "Formato de cédula inválido. Formatos válidos: 1-1234-12345, PE-1234-12345, E-1234-123456, N-1234-1234, 1AV-1234-12345, 1PI-1234-12345";
-        } else {
-            $usuario = verificarUsuario($conn, $cedula);
-            // Si el usuario no existe, se crea uno nuevo
-            if (!$usuario) {
-				$idTipoUsuario = null;
-                if (!empty($_POST['tipo_usuario'])) {
-                    $idTipoUsuario = $_POST['tipo_usuario'];
-                } elseif ($_POST['afiliacion'] == 3) {
-                    // Si es Particular y no se especificó tipo, asignar Visitante (id 4)
-                    $idTipoUsuario = 4;
-                }
-                
-                   $userData = [
-                    'nombre'        => normalizarNombre($_POST['nombre']),
-                    'apellido'      => normalizarNombre($_POST['apellido']),
-                    'cedula'        => $cedula,
-                    'id_afiliacion' => $_POST['afiliacion'],
-                    'id_tipo_usuario' => $idTipoUsuario,
-                    'id_facultad'   => !empty($_POST['facultad']) ? $_POST['facultad'] : null,
-                    'id_carrera'    => !empty($_POST['carrera']) ? $_POST['carrera'] : null,
-                    'celular'       => !empty($_POST['celular']) ? $_POST['celular'] : null,
-                    'universidad_externa' => !empty($_POST['universidad_externa']) ? $_POST['universidad_externa'] : null,
-                    'fecha_registro'=> date('Y-m-d H:i:s')
-                ];
-
-                if (crearUsuario($conn, $userData)) {
-                    $usuario = verificarUsuario($conn, $cedula);
-                } else {
-                    $response['message'] = "Error al registrar el nuevo usuario.";
-                }
-            }
-
-            if ($usuario && empty($response['message'])) {
-                if ($_POST['tipo_reserva'] === 'libro') {
-                    $reservaData = [
-                        'libro'         => $_POST['libro'],
-                        'usuario'       => $usuario['id_usuario'],
-                        'fecha'         => date('Y-m-d'),
-                        'tipo_reserva'  => $_POST['tipo_reserva_libro'],
-                        'id_turno'      => determinarTurno(), // <-- AÑADIR ESTA LÍNEA
-						'origen'        => 'admin'
-                    ];
-
-                   // ✅ NUEVO: Capturar resultado con código de error
-        $resultado = reservarLibro($conn, $reservaData);
-        
-        if ($resultado['success']) {
-            $response['success'] = true;
-            $response['message'] = "Reserva de libro realizada exitosamente";
-        } else {
-            // ✅ Mensajes específicos según el código de error
-            $mensajes = [
-                'LIBRO_NO_EXISTE' => 'El libro seleccionado no existe en el sistema.',
-                'LIBRO_NO_DISPONIBLE' => 'Lo sentimos, este libro acaba de ser reservado por otro usuario. Por favor, seleccione otro libro.',
-                'TIMEOUT' => 'El sistema está ocupado procesando otra reserva del mismo libro. Por favor, intente nuevamente en unos segundos.',
-                'DEADLOCK' => 'Hubo un conflicto al procesar su reserva. Por favor, intente nuevamente.',
-                'ERROR_SISTEMA' => 'Error técnico al procesar la reserva. Si el problema persiste, contacte al administrador.',
-                'ERROR_DESCONOCIDO' => 'Error inesperado. Por favor, intente nuevamente.'
-            ];
-            
-            $response['message'] = $mensajes[$resultado['code']] ?? 'Error al realizar la reserva de libro.';
-        }
-                } elseif ($_POST['tipo_reserva'] === 'computadora') {
-        $reservaData = [
-            'usuario' => $usuario['id_usuario'],
-            'computadora' => $_POST['computadora'],
-            'fecha' => date('Y-m-d'),
-            'turno' => determinarTurno(),
-            'tipo_uso' => $_POST['tipo_uso'],
-            'hora_entrada' => date('H:i'),
-            'origen' => 'admin'
-        ];
-        
-        // ✅ NUEVO: Capturar resultado con código de error
-        $resultado = reservarComputadora($conn, $reservaData);
-        
-        if ($resultado['success']) {
-            $response['success'] = true;
-            $response['message'] = "Reserva de computadora realizada exitosamente";
-        } else {
-            // ✅ Mensajes específicos según el código de error
-            $mensajes = [
-                'PC_NO_EXISTE' => 'La computadora seleccionada no existe en el sistema.',
-                'PC_NO_DISPONIBLE' => 'Lo sentimos, esta computadora acaba de ser reservada por otro usuario. Por favor, seleccione otra computadora.',
-                'TIMEOUT' => 'El sistema está ocupado procesando otra reserva de la misma computadora. Por favor, intente nuevamente en unos segundos.',
-                'DEADLOCK' => 'Hubo un conflicto al procesar su reserva. Por favor, intente nuevamente.',
-                'ERROR_SISTEMA' => 'Error técnico al procesar la reserva. Si el problema persiste, contacte al administrador.',
-                'ERROR_DESCONOCIDO' => 'Error inesperado. Por favor, intente nuevamente.'
-            ];
-            
-            $response['message'] = $mensajes[$resultado['code']] ?? 'Error al realizar la reserva de computadora.';
-        }
-    }
-
-            }
-        }
-    }
-    
-    echo json_encode($response);
-    exit;
-}
 
 // 5. Tu lógica de GET (cargar datos para la página)
 $libros = getAllLibros($conn, true);
@@ -302,7 +83,7 @@ require_once 'templates/header.php';
         <div class="header">
             <div class="container" style="margin-top: 20px;">
         <?php display_flash_message(); ?>
-                <h1>Panel Principal</h1><p>Bienvenido, <?php echo htmlspecialchars($_SESSION['bibliotecario']['nombre_completo'] ?? ''); ?></p></div>
+                <h1>Nueva Reserva</h1></div>
         </div>
 
         <div class="container">
@@ -542,7 +323,7 @@ async function verificarUsuario(tipo) {
     formData.append('cedula', cedula);
 
     try {
-        const response = await fetch('dashboard.php', { method: 'POST', body: formData });
+        const response = await fetch('api.php?action=crear_reserva', { method: 'POST', body: formData });
         const result = await response.json();
         
         cedulaInput.readOnly = true;
@@ -824,7 +605,7 @@ async function verificarUsuario(tipo) {
     clearAlert(tipo);
 
     try {
-        const response = await fetch('dashboard.php', { method: 'POST', body: new FormData(form) });
+        const response = await fetch('api.php?action=crear_reserva', { method: 'POST', body: new FormData(form) });
         const result = await response.json();
         if (result.success) {
             showAlert(tipo, result.message, true);
@@ -842,14 +623,6 @@ async function verificarUsuario(tipo) {
         setButtonLoading(btn, false); 
     }
 }
-        const menuToggle = document.getElementById('menuToggle'), sidebar = document.getElementById('sidebar'), mainWrapper = document.getElementById('mainWrapper'), sidebarOverlay = document.getElementById('sidebarOverlay');
-        menuToggle.addEventListener('click', function() { if (window.innerWidth <= 768) { sidebar.classList.toggle('mobile-open'); sidebarOverlay.classList.toggle('active'); } else { sidebar.classList.toggle('collapsed'); mainWrapper.classList.toggle('expanded'); } });
-        sidebarOverlay.addEventListener('click', function() { sidebar.classList.remove('mobile-open'); sidebarOverlay.classList.remove('active'); });
-        window.addEventListener('resize', function() { if (window.innerWidth > 768) { sidebar.classList.remove('mobile-open'); sidebarOverlay.classList.remove('active'); } });
-        
-        // CORRECCIÓN: La lógica de 'active' se maneja por PHP en el header.php
-        // Ya no necesitamos este bloque de JS
-        // document.querySelectorAll('.sidebar-menu a').forEach(link => { ... });
     
 	
 	</script>

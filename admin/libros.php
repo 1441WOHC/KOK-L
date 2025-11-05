@@ -649,10 +649,6 @@ switch ($libro['disponible']) {
 
 
 <script>
-    const menuToggle = document.getElementById('menuToggle'), sidebar = document.getElementById('sidebar'), mainWrapper = document.getElementById('mainWrapper'), sidebarOverlay = document.getElementById('sidebarOverlay');
-    menuToggle.addEventListener('click', function() { window.innerWidth <= 768 ? (sidebar.classList.toggle('mobile-open'), sidebarOverlay.classList.toggle('active')) : (sidebar.classList.toggle('collapsed'), mainWrapper.classList.toggle('expanded')); });
-    sidebarOverlay.addEventListener('click', function() { sidebar.classList.remove('mobile-open'); sidebarOverlay.classList.remove('active'); });
-
     // Funciones para modales
     function abrirModal(modalId) {
         const modal = document.getElementById(modalId);

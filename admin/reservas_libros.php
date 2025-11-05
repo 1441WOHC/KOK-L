@@ -11,12 +11,6 @@ require_once '../includes/functions.php';
 $database = new Database();
 $conn = $database->getConnection();
 
-// Función para validar cédula
-function validarCedulaPanama($cedula) {
-    $cedula = trim($cedula);
-    $patron = '/^(?:[1-9]|1[0-3]|PE|E|N|[1-9]AV|[1-9]PI)-\d{1,5}-\d{1,6}$/';
-    return preg_match($patron, $cedula);
-}
 
 // AGREGAR ESTA FUNCIÓN AQUÍ
 function normalizarNombre($texto) {
@@ -894,14 +888,6 @@ function actualizarCamposUP(tipo) {
         }
     }
 
-
-    // --- Lógica de la Página Principal (Tabla y Filtros) ---
-    const menuToggle = document.getElementById('menuToggle');
-    const sidebar = document.getElementById('sidebar');
-    const mainWrapper = document.getElementById('mainWrapper');
-    const sidebarOverlay = document.getElementById('sidebarOverlay');
-    menuToggle.addEventListener('click', function() { if (window.innerWidth <= 768) { sidebar.classList.toggle('mobile-open'); sidebarOverlay.classList.toggle('active'); } else { sidebar.classList.toggle('collapsed'); mainWrapper.classList.toggle('expanded'); } });
-    sidebarOverlay.addEventListener('click', function() { sidebar.classList.remove('mobile-open'); sidebarOverlay.classList.remove('active'); });
 
     let searchTimeout, currentRequest = null;
     function filtrarReservas() {

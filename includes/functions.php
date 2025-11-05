@@ -1,6 +1,13 @@
 <?php
 require_once '../config/database.php';
 
+function validarCedulaPanama($cedula) {
+    $cedula = trim($cedula);
+    $patron = '/^(?:[1-9]|1[0-3]|PE|E|N|[1-9]AV|[1-9]PI)-\d{1,5}-\d{1,6}$/';
+    return preg_match($patron, $cedula);
+}
+
+
 // ============================================================================
 // FUNCIONES BÁSICAS DE CONSULTA
 // ============================================================================
@@ -365,6 +372,7 @@ function reservarComputadora($conn, $data) {
 // FUNCIONES DE VALIDACIÓN
 // ============================================================================
 
+
 function verificarDisponibilidadComputadora($conn, $computadora, $fecha, $turno) {
     $query = "SELECT COUNT(*) as count FROM reservacomputadora 
               WHERE id_computadora = :computadora AND fecha = :fecha AND id_turno = :turno";
@@ -388,5 +396,6 @@ function determinarTurno() {
     if ($hora >= 12 && $hora < 18) return 2; // Vespertino
     return 3; // Nocturno
 }
+
 
 ?>
